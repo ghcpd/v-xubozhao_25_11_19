@@ -1,0 +1,13 @@
+{
+  "name": "ui-quality-lab",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "python -m http.server 8000",
+    "test": "playwright test",
+    "test:ci": "playwright test --reporter=list"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.45.1"
+  }
+}
