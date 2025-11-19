@@ -1,0 +1,66 @@
+/* Base styles */
+:root{
+  --bg: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --placeholder: #9ca3af;
+}
+body{
+  margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial;
+  background:var(--bg); color:var(--text);
+  -webkit-font-smoothing:antialiased;
+}
+.topbar{
+  padding: 16px 24px; display:flex; align-items:center; gap:12px; background: #f8fafc; border-bottom:1px solid #e5e7eb;
+}
+.title{font-size:1.25rem; margin:0; flex:1;}
+.action-btn{background:var(--accent); color:#fff; border:none; padding:8px 12px; border-radius:6px; cursor:pointer}
+
+.main{padding:16px}
+.form{padding:24px}
+label{display:block; margin-bottom:8px; color:var(--muted)}
+input{padding:10px 12px; border:1px solid #d1d5db; border-radius:6px; width:100%; box-sizing:border-box}
+input::placeholder{color:var(--placeholder)}
+
+/* Modal */
+.modal{position:fixed; inset:0; background:rgba(0,0,0,0.4); display:none; align-items:center; justify-content:center}
+.modal .modal-content{background:#fff; padding:24px; border-radius:8px; min-width:280px; max-width:90%;}
+
+/* Show modal */
+.modal.show{display:flex}
+
+/* Dark mode - fixed */
+body.dark{--bg: #0f172a; --text:#e6eef8; --muted:#94a3b8; --accent:#60a5fa; --placeholder:#9ca3af}
+body.dark .topbar{background:#031931; border-bottom-color:#0b1220}
+
+/* Fixed layout: use flex and wrap */
+.topbar{display:flex; flex-wrap:wrap}
+.title{flex:1 1 auto}
+
+/* Broken variants to reproduce issues (used by index_broken.html) */
+body.broken .topbar{display:block}
+body.broken .action-btn{position:absolute; right:20px; top:48px}
+body.broken .title{padding-right:120px}
+
+body.broken.dark input::placeholder{color:#2d3748} /* In dark mode the placeholder is dark and unreadable */
+
+body.broken .modal{align-items:flex-start}
+body.broken .modal .modal-content{margin-top:20vh}
+
+/* Responsive: small screens - ensure no overlap */
+@media (max-width:400px){
+  .topbar{align-items:center; flex-direction:column; align-items:stretch}
+  .action-btn{flex-shrink:0; margin-top:8px}
+  .title{font-size:1rem}
+  /* Fixed layout stacks button on new row */
+  .topbar.fixed-small{flex-direction:column; align-items:stretch}
+  .topbar.fixed-small .action-btn{align-self:flex-start; margin-top:8px}
+}
+
+/* Some minor a11y improvements */
+.action-btn:focus{outline:3px solid rgba(37,99,235,0.2)}
+input:focus{outline:3px solid rgba(37,99,235,0.12)}
+
+/* Utility to force broken vs fixed view */
+.switch-break{margin:12px 24px}

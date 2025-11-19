@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Buggy UI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="broken light">
+  <header class="topbar">
+    <h1 class="title">This is the page title</h1>
+    <button class="action-btn">Action</button>
+  </header>
+
+  <main>
+    <section class="form">
+      <label for="name">Your name</label>
+      <input id="name" placeholder="Enter name here" />
+      <button id="openModal">Open Modal</button>
+    </section>
+  </main>
+
+  <div id="modal" class="modal broken">
+    <div class="modal-content">
+      <h2>Modal Title</h2>
+      <p>This modal doesn't center vertically in the broken version.</p>
+      <button id="closeModal">Close</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
