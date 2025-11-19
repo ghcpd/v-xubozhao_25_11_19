@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UI Bug Fix Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="page-header">
+    <h1 id="app-title">Sample Form</h1>
+    <button id="cta-button" class="primary" type="button" aria-haspopup="dialog" aria-controls="sample-modal">Open Modal</button>
+  </header>
+
+  <main>
+    <section aria-labelledby="form-title" class="form-section">
+      <h2 id="form-title">Enter your information</h2>
+      <form>
+        <label for="user-input">Your text</label>
+        <input
+          id="user-input"
+          name="user-input"
+          type="text"
+          placeholder="Type something here..."
+          aria-describedby="placeholder-hint"
+        />
+        <p id="placeholder-hint" class="hint">Placeholder should remain readable in dark mode.</p>
+      </form>
+    </section>
+  </main>
+
+  <div id="sample-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <h2 id="modal-title">Centered Modal</h2>
+      <p>This modal should be vertically and horizontally centered.</p>
+      <button id="close-modal" type="button" class="secondary">Close</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
