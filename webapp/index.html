@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fixed UI - Accessibility and Responsiveness</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light">
+  <header class="topbar">
+    <h1 class="title">This is the page title</h1>
+    <button class="action-btn" aria-label="Primary action">Action</button>
+  </header>
+
+  <main>
+    <section class="form">
+      <label for="name">Your name</label>
+      <input id="name" placeholder="Enter name here" aria-label="Your name" />
+      <button id="openModal">Open Modal</button>
+    </section>
+  </main>
+
+  <div id="modal" class="modal">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h2 id="modal-title">Modal Title</h2>
+      <p>This modal is vertically centered and uses accessible markup.</p>
+      <button id="closeModal">Close</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

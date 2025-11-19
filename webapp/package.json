@@ -1,0 +1,14 @@
+{
+  "name": "ui-bugfix-demo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:report": "playwright show-report",
+    "start:server": "python3 -m http.server 5050",
+    "start": "cd root/webapp && python3 -m http.server 5050"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.44.0"
+  }
+}
