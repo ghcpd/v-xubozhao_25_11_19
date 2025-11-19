@@ -1,0 +1,12 @@
+{
+  "name":"ui-bug-demo",
+  "version":"1.0.0",
+  "description":"Minimal UI to demonstrate and fix bugs",
+  "scripts":{
+    "start":"python -m http.server 3000",
+    "test":"node tests/test_ui.js"
+  },
+  "dependencies":{
+    "puppeteer":"^20.0.0"
+  }
+}

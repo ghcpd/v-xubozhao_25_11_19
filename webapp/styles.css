@@ -1,0 +1,47 @@
+:root{
+  --bg:#ffffff;
+  --text:#111;
+  --muted:#555;
+  --primary:#0066cc;
+  --on-primary:#fff;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:system-ui,Segoe UI,Roboto,Arial}
+body{background:var(--bg);color:var(--text);padding:24px}
+
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.title{font-size:1.5rem;margin:0}
+.primary{background:var(--primary);color:var(--on-primary);border:0;padding:8px 12px;border-radius:6px}
+
+main{max-width:780px;margin-top:20px}
+input{font-size:1rem;padding:8px;border:1px solid #ccc;border-radius:6px;width:100%;margin-top:8px}
+
+/* Fix UI-001: ensure button doesn't overlap title on small viewports */
+@media(max-width:400px){
+  .site-header{flex-direction:column;align-items:flex-start}
+  .primary{align-self:flex-end}
+}
+
+/* Fix UI-002: placeholder contrast in dark mode */
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0a0a0a;--text:#eaeaea;--muted:#cfcfcf;--primary:#0a84ff;--on-primary:#012}
+  input{background:#111;border-color:#333;color:var(--text)}
+  input::placeholder{color:#9fa8c2} /* high contrast placeholder */
+}
+
+/* default placeholder color for light theme */
+input::placeholder{color:#6b6b6b;opacity:1}
+
+/* Fix UI-003: center modal vertically */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.4)}
+.modal[aria-hidden="false"]{display:flex}
+.modal-content{background:var(--bg);color:var(--text);padding:20px;border-radius:8px;max-width:480px;width:90%;box-shadow:0 8px 24px rgba(0,0,0,0.2)}
+
+/* accessibility focus styles */
+:focus{outline:3px solid #ffb400;outline-offset:2px}
+
+/* responsiveness */
+@media(min-width:600px){
+  .site-header{padding:4px 12px}
+}
